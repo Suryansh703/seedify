@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seedify - Turning Packaging Into Plants</title>
+    <meta name="description" content="Track your biodegradable packaging and earn GreenPoints for a greener planet.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%234B8B3E'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Earthy eco-theme: Earth green, brown, cream */
+        :root {
+            --primary: #4B8B3E; /* Earth green */
+            --secondary: #8B4513; /* Brown */
+            --accent: #F5F5DC; /* Cream */
+            --text: #2F4F4F; /* Dark slate gray */
+            --shadow: rgba(0,0,0,0.1);
+        }
+        body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--accent); color: var(--text); line-height: 1.6; }
+        header { background: var(--primary); color: var(--accent); padding: 1rem; display: flex; justify-content: center; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 4px var(--shadow); }
+        .hero { text-align: center; padding: 3rem 2rem; background: linear-gradient(135deg, var(--primary), var(--accent)); color: var(--accent); border-radius: 0 0 20px 20px; position: relative; }
+        .hero h1 { font-size: 2.5rem; margin: 0; font-weight: 600; }
+        .hero p { font-size: 1.3rem; font-weight: 400; }
+        .animation { margin: 2rem 0; font-size: 3rem; animation: growPlant 3s ease-in-out; }
+        @keyframes growPlant { 0% { content: '🗑️'; } 50% { content: '🌱'; } 100% { content: '🌿'; } }
+        .cta { background: var(--accent); color: var(--primary); padding: 0.75rem 1.5rem; border: none; border-radius: 25px; cursor: pointer; font-weight: 500; transition: all 0.3s; box-shadow: 0 4px 8px var(--shadow); }
+        .cta:hover { background: var(--secondary); color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 12px var(--shadow); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+        .section { margin: 3rem 0; text-align: center; }
+        .flow { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+        .flow-item { background: var(--accent); padding: 1rem; border-radius: 15px; box-shadow: 0 2px 4px var(--shadow); min-width: 150px; }
+        .flow-item::after { content: '→'; font-size: 1.5rem; color: var(--primary); margin-left: 1rem; }
+        .flow-item:last-child::after { content: ''; }
+        .impact { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+        .impact-item { background: var(--secondary); color: var(--accent); padding: 1rem; border-radius: 15px; box-shadow: 0 2px 4px var(--shadow); min-width: 150px; }
+        .products { display: flex; gap: 1rem; overflow-x: auto; padding: 1rem; }
+        .product-card { background: var(--accent); padding: 1rem; border-radius: 15px; box-shadow: 0 2px 4px var(--shadow); min-width: 200px; text-align: center; }
+        .product-card img { max-width: 100%; height: auto; border-radius: 10px; }
+        .collection-page { display: none; text-align: center; padding: 2rem; }
+        .collection-page h2 { color: var(--primary); }
+        .steps { width: 100%; margin-top: 2rem; }
+        .step { display: flex; align-items: center; margin: 1rem 0; padding: 1.5rem; background: var(--accent); border-radius: 15px; box-shadow: 0 2px 4px var(--shadow); transition: transform 0.3s, box-shadow 0.3s; }
+        .step:hover { transform: translateY(-5px); box-shadow: 0 4px 8px var(--shadow); }
+        .step-icon { width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.5rem; margin-right: 1rem; font-weight: 600; }
+        .step.completed .step-icon { background: #32CD32; }
+        .step.completed .step-icon::before { content: '✓'; }
+        .step-btn { margin-left: auto; background: var(--primary); color: var(--accent); padding: 0.75rem 1rem; border: none; border-radius: 20px; cursor: pointer; font-weight: 500; transition: background 0.3s; }
+        .step-btn:hover { background: #32CD32; }
+        .photo-upload { display: none; margin-top: 2rem; background: var(--accent); padding: 1.5rem; border-radius: 15px; box-shadow: 0 2px 4px var(--shadow); }
+        .photo-upload h3 { color: var(--primary); }
+        .wallet { background: var(--accent); padding: 1.5rem; border-radius: 15px; box-shadow: 0 2px 4px var(--shadow); margin: 2rem 0; }
+        footer { background: var(--primary); color: var(--accent); text-align: center; padding: 1rem; margin-top: 2rem; border-radius: 20px 20px 0 0; }
+        @media (max-width: 768px) { .flow, .impact { flex-direction: column; } .hero h1 { font-size: 2rem; } .products { flex-direction: column; } .step { flex-direction: column; text-align: center; } .step-btn { margin-top: 1rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>🌱 Seedify</h2>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Turning Packaging Into Plants</h1>
+        <p>Join us in transforming waste into growth.</p>
+        <div class="animation">🗑️</div>
+        <button id="scanBtn" class="cta">Steps to Earn GreenPoints</button>
+    </section>
+
+    <div class="container">
+        <section id="how-it-works" class="section">
+            <h2>How It Works</h2>
+            <div class="flow">
+                <div class="flow-item">Use ♻️</div>
+                <div class="flow-item">Scan QR 📱</div>
+                <div class="flow-item">Earn GreenPoints 🌟</div>
+                <div class="flow-item">Plant the Packaging 🌱</div>
+            </div>
+        </section>
+
+        <section id="impact" class="section">
+            <h2>Our Environmental Impact</h2>
+            <div class="impact">
+                <div class="impact-item"><h3>CO₂ Saved</h3><p>10,000 Tons</p></div>
+                <div class="impact-item"><h3>Plastic Replaced</h3><p>5 Million Units</p></div>
+                <div class="impact-item"><h3>Plants Grown</h3><p>50,000</p></div>
+            </div>
+        </section>
+
+        <section id="products" class="section">
+            <h2>Demo Products</h2>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200x150?text=Brown+Paper+Box" alt="Eco Box">
+                    <h4>Seedify Eco Box</h4>
+                    <p>Plantable packaging for small items.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200x150?text=Brown+Paper+Bag" alt="Eco Bag">
+                    <h4>Seedify Eco Bag</h4>
+                    <p>Reusable and biodegradable bag.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200x150?text=Brown+Paper+Wrap" alt="Eco Wrap">
+                    <h4>Seedify Eco Wrap</h4>
+                    <p>Seed-embedded wrapping paper.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200x150?text=Brown+Paper+Envelope" alt="Eco Envelope">
+                    <h4>Seedify Eco Envelope</h4>
+                    <p>Mail-friendly plantable envelope.</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="collectionPage" class="collection-page">
+            <h2>Collection Process</h2>
+            <div class="steps">
+                <div id="stepsContainer"></div>
+            </div>
+            <div class="photo-upload" id="photoUpload">
+                <h3>Upload a Photo of Your Collected Packaging</h3>
+                <input type="file" id="photoInput" accept="image/*" required>
+                <button id="uploadBtn" class="cta">Submit & Earn GreenPoints</button>
+            </div>
+            <div class="wallet">
+                <h3>Your Eco-Wallet</h3>
+                <p>GreenPoints Balance: <span id="points">0</span></p>
+                <h4>History</h4>
+                <ul id="history"></ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Seedify. Turning Packaging Into Plants.</p>
+    </footer>
+
+    <script>
+        // Simulated collection steps
+        const collectionSteps = [
+            { id: 1, desc: "Collect your packaging: Gather all eco-friendly packaging materials from your orders." },
+            { id: 2, desc: "Clean and flatten: Remove any labels and flatten boxes to save space." },
+            { id: 3, desc: "Drop off at collection point: Bring materials to any of our designated collection centers." }
+        ];
+
+        let completedSteps = JSON.parse(localStorage.getItem('completedSteps')) || [];
+        let userPoints = parseInt(localStorage.getItem('points')) || 0;
+        let history = JSON.parse(localStorage.getItem('history')) || [];
+
+        // Update UI
+        function updateUI() {
+            document.getElementById('points').textContent = userPoints;
+            document.getElementById('history').innerHTML = history.map(h => `<li>${h}</li>`).join('');
+        }
+
+        // Load collection page on button click
+        document.getElementById('scanBtn').addEventListener('click', () => {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('collectionPage').style.display = 'block';
+            renderSteps();
+        });
+
+        // Render steps
+        function renderSteps() {
+            const container = document.getElementById('stepsContainer');
+            container.innerHTML = '';
+            collectionSteps.forEach(step => {
+                const isCompleted = completedSteps.includes(step.id);
+                const div = document.createElement('div');
+                div.className = `step ${isCompleted ? 'completed' : ''}`;
+                div.innerHTML = `
+                    <div class="step-icon">${isCompleted ? '✓' : step.id}</div>
+                    <div>${step.desc}</div>
+                    <button class="step-btn" onclick="confirmStep(${step.id})" ${isCompleted ? 'disabled' : ''}>Mark Complete</button>
+                `;
+                container.appendChild(div);
+            });
+            if (completedSteps.length === collectionSteps.length) {
+                document.getElementById('photoUpload').style.display = 'block';
+            }
+        }
+
+        // Confirm step
+        function confirmStep(stepId) {
+            completedSteps.push(stepId);
+            localStorage.setItem('completedSteps', JSON.stringify(completedSteps));
+            renderSteps();
+            if (completedSteps.length === collectionSteps.length) {
+                alert('All steps completed! Now upload a photo to earn GreenPoints.');
+            }
+        }
+
+        // Handle photo upload and points
+        document.getElementById('uploadBtn').addEventListener('click', () => {
+            const photo = document.getElementById('photoInput').files[0];
+            if (!photo) {
+                alert('Please upload a photo.');
+                return;
+            }
+            userPoints += 100; // Award 100 GreenPoints
+            history.push('Earned 100 GreenPoints for photo upload');
+            localStorage.setItem('points', userPoints);
+            localStorage.setItem('history', JSON.stringify(history));
+            updateUI();
+            alert('Photo uploaded! You earned 100 GreenPoints. 🌱');
+        });
+
+        // Initial load
+        updateUI();
+    </script>
+</body>
+</html>
